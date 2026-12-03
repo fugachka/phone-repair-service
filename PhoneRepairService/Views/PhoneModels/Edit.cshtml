@@ -1,7 +1,7 @@
 @model PhoneModelEditViewModel
 @{ ViewData["Title"] = Model.Id == 0 ? "Новая модель телефона" : "Изменение модели телефона"; }
 <h1>@ViewData["Title"]</h1>
-<form asp-action="Edit" method="post">
+<form class="panel edit-form" asp-action="Edit" method="post">
     <div asp-validation-summary="All" class="error"></div>
     <input type="hidden" asp-for="Id" />
     <input type="hidden" asp-for="ReturnUrl" />

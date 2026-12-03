@@ -4,18 +4,20 @@
     ViewData["Title"] = $"Заказ № {o.Id}";
 }
 <h1>Карточка заказа № @o.Id</h1>
-<table>
-    <tr><th>Дата приёма</th><td>@o.CreationDate.ToString("dd.MM.yyyy HH:mm")</td></tr>
-    <tr><th>Клиент</th><td>@o.Client.FullName, @o.Client.PhoneNumber</td></tr>
-    <tr><th>Модель</th><td>@o.PhoneModel.GetFullName()</td></tr>
-    <tr><th>IMEI</th><td>@o.Imei</td></tr>
-    <tr><th>Заявленные неисправности</th><td>@string.Join("; ", o.Faults.Select(f => f.GetFaultDetails()))</td></tr>
-    <tr><th>Предварительная стоимость</th><td>@Money.Format(o.TotalPrice)</td></tr>
-    <tr><th>Статус</th><td><strong>@o.Status.ToDisplayName()</strong></td></tr>
-    <tr><th>Дата изменения статуса</th><td>@(o.StatusChangedDate?.ToString("dd.MM.yyyy HH:mm:ss") ?? "не изменялся")</td></tr>
-    <tr><th>Мастер</th><td>@(o.Master?.FullName ?? "не назначен")</td></tr>
-    <tr><th>Диагноз</th><td>@(string.IsNullOrWhiteSpace(o.Diagnosis) ? "не указан" : o.Diagnosis)</td></tr>
-</table>
+<div class="table-frame" tabindex="0">
+    <table>
+        <tr><th>Дата приёма</th><td>@o.CreationDate.ToString("dd.MM.yyyy HH:mm")</td></tr>
+        <tr><th>Клиент</th><td>@o.Client.FullName, @o.Client.PhoneNumber</td></tr>
+        <tr><th>Модель</th><td>@o.PhoneModel.GetFullName()</td></tr>
+        <tr><th>IMEI</th><td>@o.Imei</td></tr>
+        <tr><th>Заявленные неисправности</th><td>@string.Join("; ", o.Faults.Select(f => f.GetFaultDetails()))</td></tr>
+        <tr><th>Предварительная стоимость</th><td>@Money.Format(o.TotalPrice)</td></tr>
+        <tr><th>Статус</th><td><partial name="_OrderStatus" model="o.Status" /></td></tr>
+        <tr><th>Дата изменения статуса</th><td>@(o.StatusChangedDate?.ToString("dd.MM.yyyy HH:mm:ss") ?? "не изменялся")</td></tr>
+        <tr><th>Мастер</th><td>@(o.Master?.FullName ?? "не назначен")</td></tr>
+        <tr><th>Диагноз</th><td>@(string.IsNullOrWhiteSpace(o.Diagnosis) ? "не указан" : o.Diagnosis)</td></tr>
+    </table>
+</div>
 
 <div asp-validation-summary="All" class="error"></div>
 

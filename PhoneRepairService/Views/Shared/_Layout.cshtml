@@ -1,45 +1,57 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    string? Active(string section) => controller == section ? "page" : null;
+}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] — Сервис ремонта телефонов</title>
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-<header class="no-print">
-    <strong>Сервис ремонта телефонов</strong>
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <nav>
-            @if (User.IsInRole(Roles.Client))
-            {
-                <a asp-controller="MyOrders" asp-action="Index">Мои заказы</a>
-            }
-            @if (User.IsInRole(Roles.Master))
-            {
-                <a asp-controller="WorkOrders" asp-action="Index">Общий список заказов</a>
-            }
-            @if (User.IsInRole(Roles.Admin))
-            {
-                <a asp-controller="Orders" asp-action="Create">Создать новый заказ</a>
-                <a asp-controller="Orders" asp-action="Index">Заказы</a>
-                <a asp-controller="Clients" asp-action="Index">Клиенты</a>
-                <a asp-controller="Faults" asp-action="Index">Справочник неисправностей</a>
-                <a asp-controller="PhoneModels" asp-action="Index">Справочник моделей телефонов</a>
-            }
-        </nav>
-        <form class="user" asp-controller="Account" asp-action="Logout" method="post">
-            @User.Identity!.Name
-            (@(User.IsInRole(Roles.Admin) ? "Администратор" : User.IsInRole(Roles.Master) ? "Мастер" : "Владелец телефона"))
-            <button type="submit">Выйти</button>
-        </form>
-    }
+<header class="site-header no-print">
+    <div class="container header-content">
+        <a class="brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-icon" aria-hidden="true"></span>
+            <span>Сервис ремонта телефонов</span>
+        </a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form class="user" asp-controller="Account" asp-action="Logout" method="post">
+                <div class="user-details">
+                    <strong>@User.Identity!.Name</strong>
+                    <span>@(User.IsInRole(Roles.Admin) ? "Администратор" : User.IsInRole(Roles.Master) ? "Мастер" : "Владелец телефона")</span>
+                </div>
+                <button class="button button-logout" type="submit">Выйти</button>
+            </form>
+            <nav class="site-nav" aria-label="Основное меню">
+                @if (User.IsInRole(Roles.Client))
+                {
+                    <a asp-controller="MyOrders" asp-action="Index" aria-current="@Active("MyOrders")">Мои заказы</a>
+                }
+                @if (User.IsInRole(Roles.Master))
+                {
+                    <a asp-controller="WorkOrders" asp-action="Index" aria-current="@Active("WorkOrders")">Заказы в ремонте</a>
+                }
+                @if (User.IsInRole(Roles.Admin))
+                {
+                    <a asp-controller="Orders" asp-action="Index" aria-current="@(controller == "Orders" && action != "Create" ? "page" : null)">Заказы</a>
+                    <a asp-controller="Clients" asp-action="Index" aria-current="@Active("Clients")">Клиенты</a>
+                    <a asp-controller="Faults" asp-action="Index" aria-current="@Active("Faults")">Неисправности</a>
+                    <a asp-controller="PhoneModels" asp-action="Index" aria-current="@Active("PhoneModels")">Модели телефонов</a>
+                    <a asp-controller="Orders" asp-action="Create" aria-current="@(controller == "Orders" && action == "Create" ? "page" : null)">Новый заказ</a>
+                }
+            </nav>
+        }
+    </div>
 </header>
-<main>
+<main class="container">
     @if (TempData["Message"] is string message)
     {
-        <p class="message">@message</p>
+        <p class="message" role="status">@message</p>
     }
     @RenderBody()
 </main>

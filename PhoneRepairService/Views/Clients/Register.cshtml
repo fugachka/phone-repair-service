@@ -5,19 +5,25 @@
 {
     <div class="warning">
         <p><strong>Клиент с таким номером уже зарегистрирован</strong></p>
-        <table>
-            <tr><th>ФИО</th><th>Телефон</th><th>E-mail</th><th>Логин</th><th></th></tr>
-            <tr>
-                <td>@Model.ExistingClient.FullName</td>
-                <td>@Model.ExistingClient.PhoneNumber</td>
-                <td>@Model.ExistingClient.Email</td>
-                <td>@Model.ExistingClient.Login</td>
-                <td><a asp-controller="Orders" asp-action="Create" asp-route-clientId="@Model.ExistingClient.Id">Выбрать этого клиента</a></td>
-            </tr>
-        </table>
+        <div class="table-frame" tabindex="0">
+            <table>
+                <thead>
+                    <tr><th>ФИО</th><th>Телефон</th><th>E-mail</th><th>Логин</th><th></th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Model.ExistingClient.FullName</td>
+                        <td>@Model.ExistingClient.PhoneNumber</td>
+                        <td>@Model.ExistingClient.Email</td>
+                        <td>@Model.ExistingClient.Login</td>
+                        <td><a asp-controller="Orders" asp-action="Create" asp-route-clientId="@Model.ExistingClient.Id">Выбрать этого клиента</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 }
-<form asp-action="Register" method="post">
+<form class="panel edit-form" asp-action="Register" method="post">
     <div asp-validation-summary="All" class="error"></div>
     <input type="hidden" asp-for="FromOrder" />
     <label>ФИО<br /><input type="text" asp-for="FullName" required /></label>

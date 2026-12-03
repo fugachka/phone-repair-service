@@ -64,10 +64,11 @@ public class AccountController : Controller
 /// <summary>Стартовая страница: переход к функциям роли пользователя.</summary>
 public class HomeController : Controller
 {
+    [HttpGet, AllowAnonymous]
     public IActionResult Index()
     {
         if (User.Identity?.IsAuthenticated != true)
-            return RedirectToAction("Login", "Account");
+            return View();
         if (User.IsInRole(Roles.Client)) return RedirectToAction("Index", "MyOrders");
         if (User.IsInRole(Roles.Master)) return RedirectToAction("Index", "WorkOrders");
         if (User.IsInRole(Roles.Admin)) return RedirectToAction("Index", "Orders");

@@ -16,6 +16,6 @@
     <input type="hidden" name="newStatus" value="@Model.NewStatus" />
     <input type="hidden" name="step" value="@Model.Step" />
     <button type="submit" name="decision" value="confirm">Подтвердить</button>
-    <button type="submit" name="decision" value="cancel">Отменить</button>
+    <button type="submit" name="decision" value="cancel" class="button-secondary">Отменить</button>
 </form>
 <p><a asp-action="Details" asp-route-id="@o.Id">Выбрать другое значение статуса</a></p>

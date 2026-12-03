@@ -1,15 +1,23 @@
 @model List<Fault>
 @{ ViewData["Title"] = "Справочник неисправностей"; }
-<h1>Справочник неисправностей</h1>
-<p><a asp-action="Edit" asp-route-id="0">Добавить неисправность</a></p>
-<table>
-    <tr><th>Наименование</th><th>Базовая стоимость</th><th></th></tr>
-    @foreach (var f in Model)
-    {
-        <tr>
-            <td>@f.Title</td>
-            <td>@Money.Format(f.BasePrice)</td>
-            <td><a asp-action="Edit" asp-route-id="@f.Id">Изменить</a></td>
-        </tr>
-    }
-</table>
+<div class="page-heading">
+    <h1>Справочник неисправностей</h1>
+    <a asp-action="Edit" asp-route-id="0" class="button">Добавить неисправность</a>
+</div>
+<div class="table-frame" tabindex="0">
+    <table>
+        <thead>
+            <tr><th>Наименование</th><th>Базовая стоимость</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var f in Model)
+            {
+                <tr>
+                    <td>@f.Title</td>
+                    <td>@Money.Format(f.BasePrice)</td>
+                    <td><a asp-action="Edit" asp-route-id="@f.Id">Изменить</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
